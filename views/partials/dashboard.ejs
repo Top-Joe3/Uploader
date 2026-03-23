@@ -1,0 +1,82 @@
+<div class="folders">
+  <% if (folders.length === 0) { %> 
+    <p class="noFolder">You have no folders yet</p>
+    
+  <% } else { %> 
+
+    <% folders.forEach((folder) => { %>
+      <div class="folderCard">
+        <span><%= folder.name %></span>
+        <div>
+          <a href="/folders/<%= folder.id %>/view">View</a>
+          <button 
+            class="editModalBtn" 
+            data-id="<%= folder.id %>" 
+            data-name="<%= folder.name %>"
+            >
+            Edit
+         </button>
+          <button 
+            class="shareBtn" 
+            data-id="<%= folder.id %>"
+            data-name="<%= folder.name %>"
+            >
+            Share
+          </button>
+          <a href="/folders/<%= folder.id %>/delete">Delete</a>
+        </div>
+      </div>
+    <% }) %>
+
+  <% } %>
+  <button class="create" id="openModal">Create folder</button>
+</div>
+
+<div id="folderModal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    
+    <h3>Create Folder</h3>
+
+    <form action="/folders/create" method="POST">
+      <input 
+        type="text" 
+        name="name" 
+        placeholder="Folder name" 
+        required 
+      />
+      <button type="submit">Create</button>
+    </form>
+  </div>
+</div>
+
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <span id="closeEditModal" class="close">&times;</span>
+    
+    <h3>Edit Folder</h3>
+
+    <form id="editForm" method="POST">
+      <input 
+        type="text" 
+        name="name" 
+        id="editFolderName"
+        placeholder="Folder name" 
+        required 
+      />
+      <button type="submit">Update</button>
+    </form>
+  </div>
+</div>
+
+<div id="shareModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeShareModal">&times;</span>
+    <h3>Share Folder</h3>
+    <p id="shareFolderName"></p>
+    <div class="share-link-container">
+      <input type="text" id="shareLink" readonly>
+      <button id="copyShareBtn">Copy</button>
+    </div>
+  </div>
+</div>

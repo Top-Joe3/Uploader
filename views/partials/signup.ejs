@@ -1,0 +1,48 @@
+<div class="signup">
+  <form action="/signup" method="POST">
+    <label for="username">Username</label>
+    <input
+      type="text"
+      id="username"
+      name="username"
+      placeholder="username"
+      required
+      value="<%= old?.username || '' %>"
+      class="<%= errors?.username ? 'input-error' : '' %>"
+    />
+    <% if (errors?.username) { %> 
+        <small class="error-message">
+            <%= errors.username.msg %>
+        </small>
+    <% } %>
+    <label for="password">Password</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      required
+      value="<%= old?.password || '' %>"
+      class="<%= errors?.password ? 'input-error' : '' %>"
+    />
+    <% if (errors?.password) { %> 
+        <small class="error-message">
+            <%= errors.password.msg %>
+        </small>
+    <% } %>
+    <label for="confirmPassword">Confirm Password</label>
+    <input
+      type="password"
+      id="confirmPassword"
+      name="confirmPassword"
+      value="<%= old?.confirmPassword || '' %>"
+      class="<%= errors?.confirmPassword ? 'input-error' : '' %>"
+    />
+    <% if (errors?.confirmPassword) { %> 
+        <small class="error-message">
+            <%= errors.confirmPassword.msg %>
+        </small>
+    <% } %>
+    <button type="submit">Submit</button>
+  </form>
+  <p>Already have an account? <a href="/login">Login here </a>here</p>
+</div>

@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String   
+  expiresAt   DateTime
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  username String @unique
+  password String
+  folder Folder[]
+  file File[]
+  @@map("users")
+}
+
+model Folder {
+  id Int @id @default(autoincrement())
+  name String
+  userId Int
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id])
+  file File[]
+  @@unique([userId, name])
+  @@map("folders")
+}
+
+model File {
+  id Int @id @default(autoincrement())
+  url String
+  publicId String?
+  folderId Int
+  userId Int
+  originalName String
+  multerName String
+  size Int
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id])
+  folder Folder @relation(fields: [folderId], references: [id])
+  @@map("files")
+}
